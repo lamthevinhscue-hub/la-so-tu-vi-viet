@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="vi" data-chart-engine="browser">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Lập và đọc lá số Tử Vi Đẩu Số trên máy tính của bạn.">
+  <title>Tử Vi Đẩu Số · Lá số 12 cung</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="#trang-chu" aria-label="Tử Vi Đẩu Số, trang chủ"><span aria-hidden="true">✧</span> Tử Vi Đẩu Số</a>
+      <nav class="top-nav" aria-label="Hướng dẫn">
+        <a class="guide-link" href="#cach-su-dung">Cách sử dụng</a>
+        <a class="guide-link" href="#cach-doc">Cách đọc lá số</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="trang-chu">
+    <div class="intro">
+      <h1>Lá số Tử Vi</h1>
+      <p>Lập lá số và đọc ý nghĩa của từng cung bằng tiếng Việt dễ hiểu.</p>
+    </div>
+    <div class="workspace">
+      <form id="birth-form" class="input-panel">
+        <div class="form-heading">
+          <h2>Thông tin sinh</h2>
+          <button type="button" class="secondary" id="sample">Dùng mẫu</button>
+        </div>
+        <p id="mode" class="mode"></p>
+        <div class="fields">
+          <label class="wide">Tên hiển thị <span class="optional">tùy chọn</span>
+            <input name="displayName" placeholder="Ví dụ: Minh Anh" maxlength="80" autocomplete="off">
+          </label>
+          <label>Loại lịch
+            <select name="calendar"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select>
+          </label>
+          <label>Giới tính
+            <select name="gender" required><option value="">Chọn</option><option value="male">Nam</option><option value="female">Nữ</option></select>
+          </label>
+          <label>Ngày sinh
+            <input name="birthDate" type="date" min="1900-01-01" max="2100-12-31" required>
+          </label>
+          <label>Giờ sinh
+            <input name="birthTime" type="time" required>
+          </label>
+          <label class="wide check" id="leap" hidden><input type="checkbox" name="leapMonth"> Sinh vào tháng nhuận</label>
+          <label class="wide">Múi giờ nơi sinh
+            <input name="timezone" list="timezones" value="Asia/Ho_Chi_Minh" required maxlength="80" spellcheck="false" autocomplete="off">
+            <datalist id="timezones">
+              <option value="Asia/Ho_Chi_Minh"></option><option value="Asia/Bangkok"></option>
+              <option value="Asia/Singapore"></option><option value="Asia/Shanghai"></option>
+              <option value="Asia/Tokyo"></option><option value="Europe/Paris"></option>
+              <option value="America/New_York"></option><option value="America/Los_Angeles"></option>
+            </datalist>
+          </label>
+          <label class="wide">Năm xem lưu niên <span class="optional">tùy chọn</span>
+            <input name="queryYear" type="number" min="1900" max="2200" placeholder="Năm âm lịch">
+          </label>
+        </div>
+        <details class="rules">
+          <summary>Quy tắc lập lá số</summary>
+          <div class="fields">
+            <label class="wide">Sinh từ 23:00
+              <select name="lateZi"><option value="next_day">Tính sang ngày hôm sau</option><option value="same_day">Giữ nguyên ngày sinh</option></select>
+            </label>
+            <label class="wide">Tháng nhuận
+              <select name="leapRule"><option value="split_15">Từ ngày 16, tính sang tháng sau</option><option value="current">Cả tháng tính theo tháng hiện tại</option><option value="next">Cả tháng tính theo tháng sau</option></select>
+            </label>
+            <label class="wide check"><input type="checkbox" name="trueSolar"> Hiệu chỉnh giờ mặt trời thực</label>
+            <label class="wide" id="longitude" hidden>Kinh độ nơi sinh
+              <input name="longitude" type="number" min="-180" max="180" step="any" placeholder="Ví dụ: 106.70 cho TP.HCM">
+            </label>
+          </div>
+        </details>
+        <button type="submit" class="primary">Lập lá số</button>
+        <button type="button" class="clear" id="clear">Xóa thông tin</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+      <section id="results" class="results" aria-labelledby="result-title">
+        <header class="result-heading">
+          <div>
+            <h2 id="result-title" tabindex="-1">Lá số 12 cung</h2>
+            <p id="result-subtitle"></p>
+          </div>
+          <button type="button" class="secondary" id="export" disabled>Tải JSON</button>
+        </header>
+        <div id="result-content"><p class="empty">Điền thông tin sinh hoặc dùng hồ sơ mẫu để lập lá số.</p></div>
+      </section>
+    </div>
+    <section class="app-guide" aria-label="Hướng dẫn Tử Vi">
+      <details id="cach-su-dung" class="reading-guide">
+        <summary>Cách sử dụng</summary>
+        <ol>
+          <li><strong>Xem thử hồ sơ mẫu.</strong> Chọn <em>Dùng mẫu</em> để làm quen với cách hiển thị kết quả.</li>
+          <li><strong>Nhập thông tin của mình.</strong> Chọn <em>Xóa thông tin</em>, sau đó nhập loại lịch, ngày giờ sinh, giới tính dùng để tính đại hạn và múi giờ nơi sinh. Với âm lịch, nhập ngày theo dạng năm-tháng-ngày và đánh dấu tháng nhuận nếu có.</li>
+          <li><strong>Chọn năm xem và quy tắc nếu cần.</strong> Điền năm âm lịch muốn xem lưu niên. Mở <em>Quy tắc lập lá số</em> để đổi cách tính giờ Tý, tháng nhuận hoặc bật giờ mặt trời thực khi biết kinh độ nơi sinh.</li>
+          <li><strong>Lập và lưu lá số.</strong> Bấm <em>Lập lá số</em> để mở phần diễn giải. Chọn <em>Tải JSON</em> nếu muốn lưu dữ liệu kết quả về thiết bị.</li>
+        </ol>
+        <p><strong>Nếu chỉ nhớ khoảng giờ sinh.</strong> Lập thử theo hai giờ có khả năng xảy ra rồi đối chiếu cung và sao thay đổi giữa hai kết quả.</p>
+        <p><a class="guide-link" href="#birth-form">Quay lại thông tin sinh</a></p>
+      </details>
+      <details id="cach-doc" class="reading-guide">
+        <summary>Cách đọc lá số</summary>
+        <ol>
+          <li><strong>Bắt đầu với Đọc dễ hiểu.</strong> Đọc phần Mệnh và Thân để làm quen với cách app giải thích lá số, rồi mở một chủ đề cụ thể trong <em>Giải nghĩa từng cung</em>.</li>
+          <li><strong>Đọc theo điều bạn quan tâm.</strong> Công việc tương ứng với Quan Lộc, tiền bạc với Tài Bạch và tình cảm đôi lứa với Phu Thê. Mỗi chủ đề có ví dụ đời sống và một câu hỏi giúp bạn tự đối chiếu.</li>
+          <li><strong>Xem căn cứ trên lá số.</strong> Mở <em>Dữ liệu trên lá số</em> để xem sao chính và các cung liên quan. Chọn <em>Xem lá số 12 cung</em> rồi bấm vào từng ô để xem thêm sao phụ, tứ hóa và khoảng tuổi đại hạn.</li>
+          <li><strong>Nếu đã chọn năm xem.</strong> Đọc đại hạn để hiểu bối cảnh của khoảng 10 năm tính theo tuổi mụ, rồi đến lưu niên để xem chủ đề của năm âm lịch đã chọn.</li>
+        </ol>
+        <p><strong>Ví dụ.</strong> Hồ sơ mẫu có Liêm Trinh ở Quan Lộc. Trong cách đọc truyền thống, sao này gợi chú ý đến nguyên tắc và ranh giới. Một câu hỏi để tự đối chiếu là bạn thường làm rõ trách nhiệm và quyền quyết định ra sao khi làm việc với nhiều bên.</p>
+        <p>Bộ tính dùng quy tắc Tam Hợp và lịch của thư viện lunar_python. Ngày âm có thể khác lịch Việt Nam ở một số ngày. Khi so với lá số khác, hãy đối chiếu loại lịch, giờ sinh và quy tắc tính trước.</p>
+        <p><a class="guide-link" href="#results">Quay lại kết quả</a></p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer">Tử Vi Đẩu Số là một hệ thống diễn giải truyền thống dùng để tham khảo. Dữ liệu sinh được xử lý trên máy này.</footer>
+</body>
+</html>
