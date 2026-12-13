@@ -2,13 +2,14 @@
 <html lang="vi" data-chart-engine="browser">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Lập và đọc lá số Tử Vi Đẩu Số trên máy tính của bạn.">
   <title>Tử Vi Đẩu Số · Lá số 12 cung</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -27,59 +28,62 @@
     </div>
     <div class="workspace">
       <form id="birth-form" class="input-panel">
-        <div class="form-heading">
-          <h2>Thông tin sinh</h2>
-          <button type="button" class="secondary" id="sample">Dùng mẫu</button>
-        </div>
-        <p id="mode" class="mode"></p>
-        <div class="fields">
-          <label class="wide">Tên hiển thị <span class="optional">tùy chọn</span>
-            <input name="displayName" placeholder="Ví dụ: Minh Anh" maxlength="80" autocomplete="off">
-          </label>
-          <label>Loại lịch
-            <select name="calendar"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select>
-          </label>
-          <label>Giới tính
-            <select name="gender" required><option value="">Chọn</option><option value="male">Nam</option><option value="female">Nữ</option></select>
-          </label>
-          <label>Ngày sinh
-            <input name="birthDate" type="date" min="1900-01-01" max="2100-12-31" required>
-          </label>
-          <label>Giờ sinh
-            <input name="birthTime" type="time" required>
-          </label>
-          <label class="wide check" id="leap" hidden><input type="checkbox" name="leapMonth"> Sinh vào tháng nhuận</label>
-          <label class="wide">Múi giờ nơi sinh
-            <input name="timezone" list="timezones" value="Asia/Ho_Chi_Minh" required maxlength="80" spellcheck="false" autocomplete="off">
-            <datalist id="timezones">
-              <option value="Asia/Ho_Chi_Minh"></option><option value="Asia/Bangkok"></option>
-              <option value="Asia/Singapore"></option><option value="Asia/Shanghai"></option>
-              <option value="Asia/Tokyo"></option><option value="Europe/Paris"></option>
-              <option value="America/New_York"></option><option value="America/Los_Angeles"></option>
-            </datalist>
-          </label>
-          <label class="wide">Năm xem lưu niên <span class="optional">tùy chọn</span>
-            <input name="queryYear" type="number" min="1900" max="2200" placeholder="Năm âm lịch">
-          </label>
-        </div>
-        <details class="rules">
-          <summary>Quy tắc lập lá số</summary>
+        <fieldset id="birth-controls" aria-labelledby="birth-heading" disabled>
+          <div class="form-heading">
+            <h2 id="birth-heading">Thông tin sinh</h2>
+            <button type="button" class="secondary" id="sample">Dùng mẫu</button>
+          </div>
+          <p id="mode" class="mode"></p>
           <div class="fields">
-            <label class="wide">Sinh từ 23:00
-              <select name="lateZi"><option value="next_day">Tính sang ngày hôm sau</option><option value="same_day">Giữ nguyên ngày sinh</option></select>
+            <label class="wide">Tên hiển thị <span class="optional">tùy chọn</span>
+              <input name="displayName" placeholder="Ví dụ: Minh Anh" maxlength="80" autocomplete="off">
             </label>
-            <label class="wide">Tháng nhuận
-              <select name="leapRule"><option value="split_15">Từ ngày 16, tính sang tháng sau</option><option value="current">Cả tháng tính theo tháng hiện tại</option><option value="next">Cả tháng tính theo tháng sau</option></select>
+            <label>Loại lịch
+              <select name="calendar"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select>
             </label>
-            <label class="wide check"><input type="checkbox" name="trueSolar"> Hiệu chỉnh giờ mặt trời thực</label>
-            <label class="wide" id="longitude" hidden>Kinh độ nơi sinh
-              <input name="longitude" type="number" min="-180" max="180" step="any" placeholder="Ví dụ: 106.70 cho TP.HCM">
+            <label>Giới tính
+              <select name="gender" required><option value="">Chọn</option><option value="male">Nam</option><option value="female">Nữ</option></select>
+            </label>
+            <label>Ngày sinh
+              <input name="birthDate" type="date" min="1900-01-01" max="2100-12-31" required>
+            </label>
+            <label>Giờ sinh
+              <input name="birthTime" type="time" required>
+            </label>
+            <label class="wide check" id="leap" hidden><input type="checkbox" name="leapMonth"> Sinh vào tháng nhuận</label>
+            <label class="wide">Múi giờ nơi sinh
+              <input name="timezone" list="timezones" value="Asia/Ho_Chi_Minh" required maxlength="80" spellcheck="false" autocomplete="off">
+              <datalist id="timezones">
+                <option value="Asia/Ho_Chi_Minh"></option><option value="Asia/Bangkok"></option>
+                <option value="Asia/Singapore"></option><option value="Asia/Shanghai"></option>
+                <option value="Asia/Tokyo"></option><option value="Europe/Paris"></option>
+                <option value="America/New_York"></option><option value="America/Los_Angeles"></option>
+              </datalist>
+            </label>
+            <label class="wide">Năm xem lưu niên <span class="optional">tùy chọn</span>
+              <input name="queryYear" type="number" min="1900" max="2200" placeholder="Năm âm lịch">
             </label>
           </div>
-        </details>
-        <button type="submit" class="primary">Lập lá số</button>
-        <button type="button" class="clear" id="clear">Xóa thông tin</button>
-        <p class="status" id="status" role="status"></p>
+          <details class="rules">
+            <summary>Quy tắc lập lá số</summary>
+            <div class="fields">
+              <label class="wide">Sinh từ 23:00
+                <select name="lateZi"><option value="next_day">Tính sang ngày hôm sau</option><option value="same_day">Giữ nguyên ngày sinh</option></select>
+              </label>
+              <label class="wide">Tháng nhuận
+                <select name="leapRule"><option value="split_15">Từ ngày 16, tính sang tháng sau</option><option value="current">Cả tháng tính theo tháng hiện tại</option><option value="next">Cả tháng tính theo tháng sau</option></select>
+              </label>
+              <label class="wide check"><input type="checkbox" name="trueSolar"> Hiệu chỉnh giờ mặt trời thực</label>
+              <label class="wide" id="longitude" hidden>Kinh độ nơi sinh
+                <input name="longitude" type="number" min="-180" max="180" step="any" placeholder="Ví dụ: 106.70 cho TP.HCM">
+              </label>
+            </div>
+          </details>
+          <button type="submit" class="primary">Lập lá số</button>
+          <button type="button" class="clear" id="clear">Xóa thông tin</button>
+        </fieldset>
+        <p class="status" id="status" role="status">Biểu mẫu chưa sẵn sàng. Nếu chờ lâu, hãy tải lại trang.</p>
+        <noscript><p class="status error">Cần bật JavaScript để lập lá số trên thiết bị này.</p></noscript>
       </form>
       <section id="results" class="results" aria-labelledby="result-title">
         <header class="result-heading">
@@ -99,7 +103,7 @@
           <li><strong>Xem thử hồ sơ mẫu.</strong> Chọn <em>Dùng mẫu</em> để làm quen với cách hiển thị kết quả.</li>
           <li><strong>Nhập thông tin của mình.</strong> Chọn <em>Xóa thông tin</em>, sau đó nhập loại lịch, ngày giờ sinh, giới tính dùng để tính đại hạn và múi giờ nơi sinh. Với âm lịch, nhập ngày theo dạng năm-tháng-ngày và đánh dấu tháng nhuận nếu có.</li>
           <li><strong>Chọn năm xem và quy tắc nếu cần.</strong> Điền năm âm lịch muốn xem lưu niên. Mở <em>Quy tắc lập lá số</em> để đổi cách tính giờ Tý, tháng nhuận hoặc bật giờ mặt trời thực khi biết kinh độ nơi sinh.</li>
-          <li><strong>Lập và lưu lá số.</strong> Bấm <em>Lập lá số</em> để mở phần diễn giải. Chọn <em>Tải JSON</em> nếu muốn lưu dữ liệu kết quả về thiết bị.</li>
+          <li><strong>Lập và lưu lá số.</strong> Bấm <em>Lập lá số</em> để mở phần diễn giải. Chọn <em>Tải JSON</em> để lưu kết quả về thiết bị. Tệp có thông tin lập lá số, gồm ngày giờ sinh. Cân nhắc trước khi chia sẻ.</li>
         </ol>
         <p><strong>Nếu chỉ nhớ khoảng giờ sinh.</strong> Lập thử theo hai giờ có khả năng xảy ra rồi đối chiếu cung và sao thay đổi giữa hai kết quả.</p>
         <p><a class="guide-link" href="#birth-form">Quay lại thông tin sinh</a></p>

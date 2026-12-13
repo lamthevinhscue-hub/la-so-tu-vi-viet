@@ -33,6 +33,7 @@ h1 { font: 500 clamp(3rem, 5.2vw, 5.5rem)/1.04 var(--display-font); letter-spaci
 h2 { font: 500 1.58rem/1.2 var(--display-font); }
 .workspace { display: grid; grid-template-columns: minmax(275px, 320px) minmax(0, 1fr); gap: 28px; align-items: start; }
 .input-panel { padding: 20px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+#birth-controls { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .secondary, .clear { min-height: 36px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--accent); font-size: .85rem; }
 .secondary:hover:not(:disabled), .clear:hover { background: #352844; }
 .mode, .status, .optional, .result-heading p { color: var(--muted); font-size: .85rem; }

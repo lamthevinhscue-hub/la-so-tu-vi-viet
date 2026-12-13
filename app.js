@@ -1,5 +1,6 @@
 const form = document.querySelector("#birth-form");
 const fields = form.elements;
+const birthControls = form.querySelector("#birth-controls");
 const status = document.querySelector("#status");
 const result = document.querySelector("#result-content");
 const title = document.querySelector("#result-title");
@@ -591,4 +592,6 @@ download.addEventListener("click", () => {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+// Keep the static controls disabled until the local event handlers are installed.
+if (birthControls) birthControls.disabled = false;
 loadSample(false);
